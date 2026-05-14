@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basic Cybersecurity Awareness for Everyone</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;color:#1a1a1a;background:#f4f4f6;min-height:100vh}
+.course-wrap{max-width:900px;margin:0 auto;padding:2rem 1rem}
+.hero{background:linear-gradient(135deg,#3C3489 0%,#534AB7 60%,#993C1D 100%);border-radius:14px;padding:2.5rem;color:#fff;margin-bottom:1.5rem}
+.hero-top{font-size:12px;opacity:.7;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.5px}
+.hero h1{font-size:26px;font-weight:600;margin-bottom:.4rem}
+.hero p{font-size:14px;opacity:.85;margin-bottom:1rem}
+.hero-meta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.hero-badge{background:rgba(255,255,255,.15);border-radius:8px;padding:4px 14px;font-size:13px}
+.progress-label{font-size:13px;opacity:.85;margin-bottom:6px}
+.progress-bar{height:8px;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:#fff;border-radius:4px;transition:width .5s}
+.tabs{display:flex;gap:4px;margin-bottom:1.2rem;border-bottom:1px solid #e0e0e0;padding-bottom:0}
+.tab{padding:9px 18px;font-size:14px;cursor:pointer;border:none;background:none;color:#666;border-bottom:2px solid transparent;margin-bottom:-1px;font-family:inherit}
+.tab.active{color:#1a1a1a;border-bottom-color:#534AB7;font-weight:600}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.modules-grid{display:grid;gap:12px}
+.module-card{background:#fff;border:1px solid #e8e8e8;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.module-header{display:flex;align-items:center;gap:12px;padding:1rem 1.25rem;cursor:pointer;user-select:none}
+.module-header:hover{background:#fafafa}
+.module-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+.module-info{flex:1}
+.module-title{font-size:15px;font-weight:600;margin-bottom:2px}
+.module-sub{font-size:13px;color:#888}
+.module-status{font-size:12px;padding:3px 10px;border-radius:99px;font-weight:600}
+.status-locked{background:#f0f0f0;color:#999}
+.status-progress{background:#EEEDFE;color:#3C3489}
+.status-done{background:#EAF3DE;color:#3B6D11}
+.chevron{font-size:18px;color:#aaa;transition:transform .2s;display:inline-block}
+.chevron.open{transform:rotate(180deg)}
+.lessons-list{padding:0 1.25rem 1rem;display:none}
+.lessons-list.open{display:block}
+.lesson-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;transition:background .15s}
+.lesson-item:hover{background:#f5f5f7}
+.lesson-item.active-lesson{background:#f0effe;border-left:3px solid #534AB7}
+.lesson-icon{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.l-done{background:#EAF3DE;color:#3B6D11}
+.l-active{background:#EEEDFE;color:#534AB7}
+.l-locked{background:#f0f0f0;color:#aaa}
+.lesson-name{font-size:14px;flex:1}
+.lesson-type{font-size:11px;color:#999;background:#f0f0f0;padding:2px 9px;border-radius:99px}
+.lesson-content{background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.75rem;margin-bottom:1rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.lesson-content .module-tag{font-size:12px;color:#999;margin-bottom:.4rem}
+.lesson-content h2{font-size:20px;font-weight:600;margin-bottom:.5rem}
+.lesson-content h3{font-size:15px;font-weight:600;margin:1.2rem 0 .5rem;color:#2d2d2d}
+.lesson-content p{font-size:14px;line-height:1.75;color:#555;margin-bottom:.8rem}
+.lesson-content ul{padding-left:1.4rem;margin-bottom:.8rem}
+.lesson-content ul li{font-size:14px;color:#555;line-height:1.75;margin-bottom:.3rem}
+.info-box{background:#f0effe;border-left:3px solid #534AB7;border-radius:0 10px 10px 0;padding:.85rem 1rem;margin:.85rem 0;font-size:14px;color:#3C3489;line-height:1.6}
+.warn-box{background:#FAEEDA;border-left:3px solid #BA7517;border-radius:0 10px 10px 0;padding:.85rem 1rem;margin:.85rem 0;font-size:14px;color:#633806;line-height:1.6}
+.danger-box{background:#FCEBEB;border-left:3px solid #A32D2D;border-radius:0 10px 10px 0;padding:.85rem 1rem;margin:.85rem 0;font-size:14px;color:#501313;line-height:1.6}
+.scenario-box{background:#E1F5EE;border:1px solid #5DCAA5;border-radius:12px;padding:1rem;margin:.85rem 0}
+.scenario-box .label{font-size:12px;font-weight:600;color:#0F6E56;margin-bottom:.4rem}
+.scenario-box p{font-size:14px;color:#085041;margin:0}
+.btn-primary{background:#534AB7;color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:14px;cursor:pointer;font-weight:600;transition:background .15s;font-family:inherit}
+.btn-primary:hover{background:#3C3489}
+.btn-secondary{background:#f0f0f2;color:#1a1a1a;border:1px solid #ddd;border-radius:10px;padding:10px 22px;font-size:14px;cursor:pointer;font-family:inherit;transition:background .15s}
+.btn-secondary:hover{background:#e5e5ea}
+.btn-success{background:#0F6E56;color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:14px;cursor:pointer;font-weight:600;font-family:inherit;transition:background .15s}
+.btn-success:hover{background:#085041}
+.btn-row{display:flex;gap:10px;margin-top:1.2rem;flex-wrap:wrap;align-items:center}
+.quiz-wrap{background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.75rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.quiz-progress-bar{height:4px;background:#f0f0f0;border-radius:2px;margin-bottom:1.25rem}
+.quiz-progress-fill{height:4px;background:#534AB7;border-radius:2px;transition:width .3s}
+.quiz-label{font-size:13px;color:#888;margin-bottom:.75rem}
+.quiz-q{font-size:16px;font-weight:600;margin-bottom:1.2rem;line-height:1.6;color:#1a1a1a}
+.quiz-opt{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border:1px solid #e8e8e8;border-radius:10px;margin-bottom:10px;cursor:pointer;transition:all .15s}
+.quiz-opt:hover{background:#f5f5f7;border-color:#ccc}
+.quiz-opt.selected{border-color:#534AB7;background:#f0effe}
+.quiz-opt.correct{border-color:#3B6D11;background:#EAF3DE}
+.quiz-opt.wrong{border-color:#A32D2D;background:#FCEBEB}
+.opt-letter{width:26px;height:26px;border-radius:50%;background:#f0f0f2;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;margin-top:1px}
+.quiz-opt.correct .opt-letter{background:#3B6D11;color:#fff}
+.quiz-opt.wrong .opt-letter{background:#A32D2D;color:#fff}
+.opt-text{font-size:14px;line-height:1.5;padding-top:2px}
+.quiz-feedback{padding:.9rem 1rem;border-radius:10px;margin-top:1rem;font-size:14px;line-height:1.6}
+.feedback-correct{background:#EAF3DE;color:#27500A}
+.feedback-wrong{background:#FCEBEB;color:#501313}
+.quiz-score{text-align:center;padding:2rem 1rem}
+.score-num{font-size:48px;font-weight:700;color:#534AB7}
+.score-label{font-size:15px;color:#666;margin-bottom:1.25rem;margin-top:.25rem}
+.cert-wrap{background:linear-gradient(135deg,#EEEDFE 0%,#E1F5EE 100%);border:2px solid #AFA9EC;border-radius:16px;padding:2.5rem;text-align:center;margin-bottom:1.5rem}
+.cert-issued{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#534AB7;margin-bottom:.5rem}
+.cert-title{font-size:24px;font-weight:700;color:#3C3489;margin-bottom:.5rem}
+.cert-course{font-size:14px;color:#534AB7;margin-bottom:1.25rem}
+.cert-seal{font-size:52px;margin:.75rem 0}
+.cert-recipient-label{font-size:13px;color:#666;margin-bottom:.3rem}
+.cert-name{font-size:22px;font-weight:700;color:#0F6E56;margin:.5rem 0 .75rem}
+.cert-footer{font-size:13px;color:#555;line-height:1.7}
+.cert-divider{border:none;border-top:1px solid #AFA9EC;margin:1.25rem auto;width:60%}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:1.5rem}
+.stat-card{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:1rem;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.stat-num{font-size:28px;font-weight:700;color:#534AB7}
+.stat-lbl{font-size:13px;color:#888;margin-top:4px}
+.module-progress-row{margin-bottom:1rem}
+.module-progress-label{display:flex;justify-content:space-between;margin-bottom:5px}
+.module-progress-label span:first-child{font-size:14px;color:#333}
+.module-progress-label span:last-child{font-size:13px;color:#888}
+.module-bar{height:7px;background:#f0f0f2;border-radius:4px;overflow:hidden}
+.module-bar-fill{height:7px;border-radius:4px;transition:width .5s}
+.footer{text-align:center;padding:2rem 1rem 1rem;font-size:13px;color:#aaa}
+.empty-state{text-align:center;padding:3rem 1rem;color:#aaa}
+.empty-state .empty-icon{font-size:36px;margin-bottom:.75rem}
+.empty-state p{font-size:14px}
+.completed-badge{display:inline-flex;align-items:center;gap:6px;color:#3B6D11;font-size:14px;font-weight:500}
+</style>
+</head>
+<body>
+
+<div class="course-wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Basic Cybersecurity Awareness for Everyone</h1>
+    <div style="font-size:15px;font-weight:500;opacity:.9;margin-bottom:.6rem;letter-spacing:.3px">MOOC Course</div>
+    <p>A free, community-focused course aligned with Oman Vision 2040 &bull; Created by Nasim Al Balushi</p>
+    <div class="hero-meta">
+      <div class="hero-badge">📚 5 Modules</div>
+      <div class="hero-badge">⏱ ~4 Hours</div>
+      <div class="hero-badge">👥 All Levels</div>
+      <div class="hero-badge">🎓 Certificate</div>
+    </div>
+    <div class="progress-label">Course progress: <span id="prog-pct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('modules')">📋 Modules</button>
+    <button class="tab" onclick="switchTab('lesson')">📖 Lesson</button>
+    <button class="tab" onclick="switchTab('quiz')">✏️ Quiz</button>
+    <button class="tab" onclick="switchTab('progress')">📊 My Progress</button>
+  </div>
+
+  <div id="tab-modules" class="tab-panel active">
+    <div class="modules-grid" id="modules-grid"></div>
+  </div>
+
+  <div id="tab-lesson" class="tab-panel">
+    <div id="lesson-view">
+      <div class="empty-state">
+        <div class="empty-icon">👈</div>
+        <p>Select a lesson from the <strong>Modules</strong> tab to begin.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-quiz" class="tab-panel">
+    <div id="quiz-view">
+      <div class="empty-state">
+        <div class="empty-icon">❓</div>
+        <p>Complete all lessons in a module first, then take the quiz here.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-progress" class="tab-panel">
+    <div id="progress-view"></div>
+  </div>
+
+  <div class="footer">Created by Nasim Al Balushi &bull; Basic Cybersecurity Awareness for Everyone &bull; 2026</div>
+
+</div>
+
+<script>
+const MODULES = [
+  {
+    id:0, icon:"🛡️", color:"#534AB7", bg:"#EEEDFE",
+    title:"Module 1: Introduction to Cybersecurity",
+    sub:"What is cybersecurity and why it matters",
+    lessons:[
+      {id:"1a", title:"What is Cybersecurity?", type:"Video", content:{
+        heading:"What is Cybersecurity?",
+        body:[
+          {t:"p", v:"Cybersecurity refers to the practice of protecting computers, servers, mobile devices, electronic systems, networks, and data from digital attacks, theft, and damage."},
+          {t:"h3", v:"Why does it matter?"},
+          {t:"p", v:"As Oman progresses toward a digital society, individuals and businesses increasingly rely on online services for communication, education, and commerce. This creates new opportunities — but also new risks."},
+          {t:"info", v:"Oman Vision 2040 places digital transformation at the center of national development. Cybersecurity awareness is a key pillar of responsible technology use."},
+          {t:"h3", v:"The three pillars of cybersecurity"},
+          {t:"ul", v:["Confidentiality — keeping information private and only accessible to authorised users","Integrity — ensuring information is accurate and has not been tampered with","Availability — making sure systems and data are accessible when needed"]},
+          {t:"h3", v:"Who is responsible?"},
+          {t:"p", v:"Cybersecurity is everyone's responsibility — not just IT professionals. From students to parents to small business owners, understanding basic online safety protects both you and your community."},
+          {t:"scenario", label:"Real-world example", v:"A local shop owner in Muscat receives an email claiming his bank account has been compromised. The email asks him to click a link and enter his credentials. This is a classic phishing attack — and awareness is the first line of defence."}
+        ]
+      }},
+      {id:"1b", title:"Types of Cyber Threats", type:"Reading", content:{
+        heading:"Types of Cyber Threats",
+        body:[
+          {t:"p", v:"Understanding what attackers do is the first step in protecting yourself. Here are the most common cyber threats you may encounter."},
+          {t:"h3", v:"1. Phishing"},
+          {t:"p", v:"Phishing involves fraudulent emails, messages, or websites designed to trick you into revealing sensitive information such as passwords or credit card numbers."},
+          {t:"warn", v:"Phishing is the most common cyber attack. In 2024, over 3 billion phishing emails were sent every day globally."},
+          {t:"h3", v:"2. Malware"},
+          {t:"p", v:"Malware (malicious software) includes viruses, ransomware, and spyware. It can infect your device through downloads, email attachments, or compromised websites."},
+          {t:"h3", v:"3. Social Engineering"},
+          {t:"p", v:"Social engineering manipulates people psychologically to reveal confidential information. An attacker might pose as an IT helpdesk worker or government official."},
+          {t:"h3", v:"4. Identity Theft"},
+          {t:"p", v:"Identity theft occurs when someone steals your personal information — name, ID number, bank details — and uses it fraudulently."},
+          {t:"h3", v:"5. Data Breaches"},
+          {t:"p", v:"A data breach happens when unauthorised individuals access sensitive data, often from organisations that store your personal information."},
+          {t:"scenario", label:"Quick tip", v:"If something feels wrong online — an unexpected request, an urgent warning, an offer that seems too good — pause and verify before acting."}
+        ]
+      }},
+      {id:"1c", title:"Cybersecurity in Oman", type:"Reading", content:{
+        heading:"Cybersecurity in Oman",
+        body:[
+          {t:"p", v:"Oman has made significant strides in building a safe digital environment for its citizens and businesses."},
+          {t:"h3", v:"Key national bodies"},
+          {t:"ul", v:["OCAIR — Oman National CERT handles cyber incident reporting","ITA — Information Technology Authority oversees national digital infrastructure","ROP Cybercrime Unit — investigates digital crimes"]},
+          {t:"h3", v:"How to report a cyber incident in Oman"},
+          {t:"p", v:"If you experience a cyberattack, phishing attempt, or online fraud, you can report it to OCAIR (Oman CERT) through their official portal or by calling their helpline."},
+          {t:"info", v:"Reporting cyber incidents quickly helps protect other community members from the same attack. Don't stay silent — your report can prevent others from being harmed."},
+          {t:"h3", v:"Oman Vision 2040 and cybersecurity"},
+          {t:"p", v:"Oman Vision 2040 aims to build a knowledge-based economy powered by technology. Cybersecurity awareness is a national priority, ensuring that all citizens — from students to seniors — can participate safely in the digital world."}
+        ]
+      }}
+    ],
+    quiz:[
+      {q:"What does the 'C' in the CIA triad of cybersecurity stand for?",opts:["Cybercrime","Confidentiality","Control","Communication"],ans:1,exp:"The CIA triad stands for Confidentiality, Integrity, and Availability — the three pillars of cybersecurity."},
+      {q:"Which of the following is the most common type of cyber attack?",opts:["Ransomware","Identity theft","Phishing","Malware download"],ans:2,exp:"Phishing is the most widespread attack — billions of phishing emails are sent daily worldwide."},
+      {q:"Which Omani body handles national cyber incident reporting?",opts:["ITA","Ministry of Education","OCAIR (Oman CERT)","ROP"],ans:2,exp:"OCAIR (Oman CERT) is the national Computer Emergency Response Team responsible for handling cyber incidents."},
+      {q:"Social engineering attacks primarily exploit:",opts:["Software vulnerabilities","Human psychology","Network weaknesses","Outdated hardware"],ans:1,exp:"Social engineering manipulates people rather than systems — it exploits trust, fear, and urgency."}
+    ]
+  },
+  {
+    id:1, icon:"🔒", color:"#0F6E56", bg:"#E1F5EE",
+    title:"Module 2: Passwords & Account Security",
+    sub:"Creating strong passwords and securing your accounts",
+    lessons:[
+      {id:"2a", title:"Password Basics", type:"Video", content:{
+        heading:"Password Basics",
+        body:[
+          {t:"p", v:"Your password is often the only barrier between an attacker and your personal data. A weak password can be cracked in seconds; a strong one can take years."},
+          {t:"h3", v:"What makes a password weak?"},
+          {t:"ul", v:["Short (fewer than 8 characters)","Common words: 'password', '123456', 'qwerty'","Personal info: your name, birthday, phone number","Reused across multiple accounts"]},
+          {t:"danger", v:"The password '123456' is used by over 23 million accounts — and is the first thing an attacker tries."},
+          {t:"h3", v:"What makes a password strong?"},
+          {t:"ul", v:["At least 12 characters long","Mix of uppercase, lowercase, numbers, and symbols","Not based on dictionary words or personal information","Unique for every account"]},
+          {t:"scenario", label:"Example", v:"Weak: nasim2024 | Strong: Tr@vel!ing*2Oman#9 — the strong version is over 18 characters with mixed characters."}
+        ]
+      }},
+      {id:"2b", title:"Password Managers & 2FA", type:"Reading", content:{
+        heading:"Password Managers & Two-Factor Authentication",
+        body:[
+          {t:"p", v:"Most people reuse passwords because remembering dozens of unique passwords is impossible. Password managers solve this problem."},
+          {t:"h3", v:"What is a password manager?"},
+          {t:"p", v:"A password manager is an app that securely stores all your passwords in an encrypted vault. You only need to remember one master password. Popular options include Bitwarden, 1Password, and Google Password Manager."},
+          {t:"info", v:"Password managers can also generate strong random passwords for you automatically — no need to think of one yourself."},
+          {t:"h3", v:"Two-Factor Authentication (2FA)"},
+          {t:"p", v:"2FA adds a second layer of security. Even if someone steals your password, they still can't access your account without the second factor."},
+          {t:"ul", v:["SMS code — a one-time code sent to your phone","Authenticator app — apps like Google Authenticator generate codes","Biometrics — fingerprint or face ID","Hardware key — a physical USB device"]},
+          {t:"scenario", label:"Best practice", v:"Enable 2FA on your email, banking, and social media accounts immediately. Your email account is especially important — it's used to reset all other passwords."}
+        ]
+      }},
+      {id:"2c", title:"Recognising Trustworthy Websites", type:"Activity", content:{
+        heading:"Recognising Trustworthy Websites & Apps",
+        body:[
+          {t:"p", v:"Not every website or app you encounter is safe. Learning to spot secure, legitimate sites protects you from phishing and malware."},
+          {t:"h3", v:"Check the URL"},
+          {t:"ul", v:["Look for HTTPS (not HTTP) — the 'S' means the connection is encrypted","Check for a padlock icon in your browser address bar","Verify the domain name carefully: 'paypa1.com' is not 'paypal.com'","Be suspicious of very long or strange-looking URLs"]},
+          {t:"h3", v:"Signs of a fake or dangerous website"},
+          {t:"ul", v:["Spelling errors and poor design","Urgent language ('Act NOW or your account will be closed!')","Requests for information a legitimate site would never ask for","Pop-ups that won't close or redirect you elsewhere"]},
+          {t:"h3", v:"Safe app downloads"},
+          {t:"ul", v:["Only download apps from official stores: Google Play or Apple App Store","Check developer name and reviews before installing","Avoid apps that request unnecessary permissions (e.g., a calculator asking for your contacts)"]},
+          {t:"warn", v:"Practice: Before clicking any link in an email or message, hover over it first (on desktop) to see the real destination URL."}
+        ]
+      }}
+    ],
+    quiz:[
+      {q:"What is the minimum recommended length for a strong password?",opts:["6 characters","8 characters","12 characters","4 characters"],ans:2,exp:"Security experts recommend passwords of at least 12 characters. Longer is always stronger."},
+      {q:"What does 2FA stand for?",opts:["Two-File Access","Two-Factor Authentication","Total Firewall Activation","Two-Form Authorisation"],ans:1,exp:"2FA = Two-Factor Authentication. It adds a second verification step beyond your password."},
+      {q:"Which of these is a warning sign of an untrustworthy website?",opts:["HTTPS in the URL","A padlock icon in the browser","Urgent language demanding immediate action","A privacy policy page"],ans:2,exp:"Legitimate websites don't create artificial urgency. Phrases like 'Act NOW' are classic phishing tactics."},
+      {q:"What is the safest place to download mobile apps?",opts:["Any website offering a free download","Official app stores (Google Play / App Store)","Messaging app links","Third-party APK websites"],ans:1,exp:"Official stores (Google Play, App Store) review apps for malware. Third-party sources carry significant risk."}
+    ]
+  },
+  {
+    id:2, icon:"📱", color:"#993C1D", bg:"#FAECE7",
+    title:"Module 3: Safe Internet Habits",
+    sub:"Protecting yourself online every day",
+    lessons:[
+      {id:"3a", title:"Safe Browsing & Social Media", type:"Video", content:{
+        heading:"Safe Browsing & Social Media",
+        body:[
+          {t:"p", v:"Your daily online activity — browsing, posting, messaging — creates a digital footprint. Learning safe habits protects your privacy and security."},
+          {t:"h3", v:"Safe browsing habits"},
+          {t:"ul", v:["Keep your browser and plugins updated","Use a reputable antivirus program","Don't click on pop-up ads or unknown links","Use private/incognito mode on shared computers","Avoid public Wi-Fi for banking or sensitive activity"]},
+          {t:"h3", v:"Social media safety"},
+          {t:"ul", v:["Set your profiles to private where possible","Don't share your location, phone number, or home address publicly","Be cautious about friend/follow requests from strangers","Think before you post — content online can be permanent","Recognise that oversharing personal details enables social engineering"]},
+          {t:"danger", v:"Oversharing on social media is a leading source of identity theft. Attackers use public posts to answer security questions and impersonate victims."}
+        ]
+      }},
+      {id:"3b", title:"Public Wi-Fi & VPNs", type:"Reading", content:{
+        heading:"Public Wi-Fi & VPNs",
+        body:[
+          {t:"p", v:"Public Wi-Fi networks in cafés, airports, and malls are convenient — but also risky. Attackers can intercept data on unsecured networks."},
+          {t:"h3", v:"Risks of public Wi-Fi"},
+          {t:"ul", v:["Man-in-the-middle attacks — attackers intercept your data between you and the server","Evil twin networks — fake Wi-Fi hotspots that mimic legitimate ones","Session hijacking — attackers steal your logged-in session cookies"]},
+          {t:"h3", v:"How to stay safe on public Wi-Fi"},
+          {t:"ul", v:["Avoid accessing banking or email on public Wi-Fi","Use HTTPS websites only","Use a VPN (Virtual Private Network) to encrypt your connection","Log out of accounts when finished","Turn off auto-connect to open networks"]},
+          {t:"h3", v:"What is a VPN?"},
+          {t:"p", v:"A VPN encrypts all your internet traffic, making it unreadable to anyone trying to intercept it. It's especially useful when using public Wi-Fi or accessing sensitive accounts while travelling."},
+          {t:"info", v:"Reputable VPN services include Proton VPN (free tier available), Mullvad, and NordVPN. Avoid free VPNs from unknown providers — they may sell your data."}
+        ]
+      }},
+      {id:"3c", title:"Email Safety & Phishing Detection", type:"Activity", content:{
+        heading:"Email Safety & Phishing Detection",
+        body:[
+          {t:"p", v:"Email remains the most common attack vector. Learning to recognise phishing emails is one of the most valuable cybersecurity skills you can develop."},
+          {t:"h3", v:"Red flags in emails"},
+          {t:"ul", v:["Unexpected sender or unfamiliar email address","Urgent or threatening subject lines","Requests for personal information, passwords, or payment","Generic greetings like 'Dear Customer' instead of your name","Suspicious links or attachments","Spelling mistakes and poor formatting"]},
+          {t:"h3", v:"The STOP-THINK-ACT method"},
+          {t:"ul", v:["STOP — don't click or respond immediately","THINK — ask yourself: Was I expecting this email? Does this request make sense? Is the sender verified?","ACT — if in doubt, contact the organisation directly through their official website or phone number"]},
+          {t:"scenario", label:"Practice exercise", v:"You receive: 'Dear user, your Oman Net account has been suspended. Click here to reactivate within 24 hours or your account will be deleted.' — Identify at least 3 phishing red flags in this message."},
+          {t:"warn", v:"Never click 'Unsubscribe' in a spam email you don't recognise — it confirms your email address is active and can lead to more attacks."}
+        ]
+      }}
+    ],
+    quiz:[
+      {q:"Which activity is MOST risky on public Wi-Fi?",opts:["Reading a news website","Checking the weather","Online banking","Watching a YouTube video"],ans:2,exp:"Online banking involves sensitive credentials and financial data — always avoid this on public/unsecured networks."},
+      {q:"What does a VPN primarily do?",opts:["Speeds up your internet connection","Encrypts your internet traffic","Blocks all advertisements","Prevents malware infections"],ans:1,exp:"A VPN encrypts your internet traffic, making it unreadable to anyone trying to intercept it."},
+      {q:"In the STOP-THINK-ACT method, what should you do in the THINK stage?",opts:["Immediately report the email","Forward it to a friend","Ask yourself if the email makes sense and if the sender is verified","Click the link to investigate"],ans:2,exp:"The THINK stage is about critical evaluation — questioning whether the email is expected, logical, and from a verified source."},
+      {q:"A phishing email usually contains:",opts:["Your full name and account number","Urgent language and suspicious links","Professional design and official logo only","A verified email signature"],ans:1,exp:"Phishing emails typically create urgency and include malicious links. Legitimate organisations rarely ask for sensitive information via email."}
+    ]
+  },
+  {
+    id:3, icon:"🏪", color:"#185FA5", bg:"#E6F1FB",
+    title:"Module 4: Cybersecurity for Small Businesses",
+    sub:"Protecting your business from digital threats",
+    lessons:[
+      {id:"4a", title:"Business Cyber Risks", type:"Video", content:{
+        heading:"Cyber Risks Facing Small Businesses",
+        body:[
+          {t:"p", v:"Small businesses in Oman are increasingly targeted by cybercriminals. With fewer resources than large corporations, they are often seen as easy targets."},
+          {t:"h3", v:"Most common threats to small businesses"},
+          {t:"ul", v:["Ransomware — files are encrypted and attackers demand payment for the key","Business Email Compromise (BEC) — attackers impersonate executives to authorise fraudulent payments","Data breaches — customer data is stolen and may be sold or leaked","Invoice fraud — fake invoices sent to accounts payable teams","Insider threats — disgruntled employees or accidental data exposure"]},
+          {t:"danger", v:"43% of all cyberattacks target small businesses. The average cost of a data breach for a small business can be devastating — and many never recover."},
+          {t:"h3", v:"Why small businesses are targeted"},
+          {t:"ul", v:["Limited IT resources and security budgets","Employees with less cybersecurity training","Valuable customer data stored without adequate protection","Often connected to larger supply chains — a stepping stone to bigger targets"]}
+        ]
+      }},
+      {id:"4b", title:"Basic Business Security Measures", type:"Reading", content:{
+        heading:"Basic Security Measures for Small Businesses",
+        body:[
+          {t:"p", v:"You don't need a large budget to significantly improve your business's cybersecurity posture. These fundamental steps make a big difference."},
+          {t:"h3", v:"1. Regular backups"},
+          {t:"p", v:"Back up all critical business data regularly — ideally daily. Keep backups offline or in a secure cloud service. Test your backups to ensure they can be restored."},
+          {t:"h3", v:"2. Keep software updated"},
+          {t:"p", v:"Enable automatic updates for your operating system, antivirus, and all business software. Updates often patch critical security vulnerabilities."},
+          {t:"h3", v:"3. Access control"},
+          {t:"ul", v:["Give employees only the access they need for their role","Use strong unique passwords and enforce 2FA","Have a process to revoke access immediately when an employee leaves"]},
+          {t:"h3", v:"4. Employee training"},
+          {t:"p", v:"Train all staff to recognise phishing emails, handle customer data responsibly, and report suspicious activity. Human error is the leading cause of breaches."},
+          {t:"h3", v:"5. Incident response plan"},
+          {t:"p", v:"Have a simple plan for what to do if you suspect a breach: who to call, how to isolate affected systems, and how to notify customers if their data was exposed."},
+          {t:"info", v:"Even basic cyber hygiene — updates, backups, strong passwords, and staff awareness — eliminates the vast majority of attack vectors used against small businesses."}
+        ]
+      }}
+    ],
+    quiz:[
+      {q:"What does ransomware do to a victim's files?",opts:["Deletes them permanently","Encrypts them and demands payment","Publishes them online","Copies them to the attacker"],ans:1,exp:"Ransomware encrypts your files so you can't access them, then demands a ransom payment for the decryption key."},
+      {q:"What is the MOST important first step in business cybersecurity?",opts:["Buying the most expensive antivirus","Regular data backups","Hiring a full-time IT team","Blocking all external emails"],ans:1,exp:"Regular backups are critical. If hit by ransomware or a crash, backups allow recovery without paying a ransom."},
+      {q:"Business Email Compromise (BEC) attacks typically involve:",opts:["Sending virus-infected attachments","Impersonating executives to authorise fraudulent transactions","Hacking into company servers directly","Installing keyloggers on employee devices"],ans:1,exp:"BEC attacks impersonate trusted individuals (often executives) to trick employees into transferring money or sharing sensitive data."}
+    ]
+  },
+  {
+    id:4, icon:"🎓", color:"#854F0B", bg:"#FAEEDA",
+    title:"Module 5: Digital Citizenship & Reporting",
+    sub:"Being a responsible digital citizen",
+    lessons:[
+      {id:"5a", title:"Digital Citizenship", type:"Video", content:{
+        heading:"Digital Citizenship & Online Ethics",
+        body:[
+          {t:"p", v:"Digital citizenship means using technology in an ethical, responsible, and safe way — both for your own benefit and for the good of your community."},
+          {t:"h3", v:"Principles of digital citizenship"},
+          {t:"ul", v:["Respect others online — cyberbullying and harassment cause real harm","Protect your own and others' privacy — don't share personal information without consent","Think critically — verify information before sharing it (combat misinformation)","Respect intellectual property — don't copy or distribute copyrighted content illegally","Be accountable — take responsibility for your online actions"]},
+          {t:"h3", v:"Children and digital safety"},
+          {t:"p", v:"Parents and teachers play a crucial role in helping young people navigate the digital world safely. Teach children to never share personal information online, to tell a trusted adult if they feel uncomfortable, and to use privacy settings on all platforms."},
+          {t:"scenario", label:"Reflection", v:"Think about your own digital habits. Are there areas where you could be more responsible, more private, or more kind to others online?"}
+        ]
+      }},
+      {id:"5b", title:"How to Report Cyber Incidents", type:"Reading", content:{
+        heading:"How to Report Cyber Incidents in Oman",
+        body:[
+          {t:"p", v:"Reporting cyberattacks and incidents is a civic responsibility. Your report can help authorities protect others and track criminal activity."},
+          {t:"h3", v:"When should you report?"},
+          {t:"ul", v:["You received a phishing email or message","You clicked a suspicious link and your device behaved strangely","Your account was accessed without your knowledge","You were a victim of online fraud or scam","A company or service told you your data was breached"]},
+          {t:"h3", v:"Who to contact in Oman"},
+          {t:"ul", v:["OCAIR (Oman CERT) — for cyber incidents: www.ocair.gov.om","Royal Oman Police (ROP) — for cybercrime and online fraud","ITA (Information Technology Authority) — for e-government and IT-related issues","Your bank — immediately if financial information was compromised"]},
+          {t:"h3", v:"What information to provide"},
+          {t:"ul", v:["Date and time of the incident","Description of what happened","Screenshots or copies of suspicious messages","Any accounts or systems affected"]},
+          {t:"info", v:"Do not feel embarrassed to report. Cybercriminals are sophisticated — even experts can be targeted. Reporting protects you and your community."}
+        ]
+      }},
+      {id:"5c", title:"Course Summary & Next Steps", type:"Reading", content:{
+        heading:"Course Summary & Your Next Steps",
+        body:[
+          {t:"p", v:"Congratulations on reaching the final lesson! Let's recap what you've learned and outline practical next steps."},
+          {t:"h3", v:"What you've learned"},
+          {t:"ul", v:["The fundamentals of cybersecurity and why it matters to every Omani citizen","How to recognise common threats: phishing, malware, social engineering","How to create strong passwords and enable two-factor authentication","How to identify trustworthy websites and practise safe browsing","How to stay safe on public Wi-Fi and use VPNs","How to recognise phishing emails using the STOP-THINK-ACT method","Cybersecurity best practices for small businesses","How to be a responsible digital citizen","How to report cyber incidents through national channels"]},
+          {t:"h3", v:"Your action plan this week"},
+          {t:"ul", v:["Change any weak or reused passwords","Enable 2FA on your email and bank accounts","Install a reputable antivirus on your devices","Check your social media privacy settings","Share what you've learned with one family member or colleague"]},
+          {t:"scenario", label:"Share the knowledge", v:"Cybersecurity awareness spreads person to person. Share this course with your family, colleagues, and students. Every person who learns these skills makes our community safer."}
+        ]
+      }}
+    ],
+    quiz:[
+      {q:"Which organisation handles cyber incident reports in Oman?",opts:["Ministry of Health","OCAIR (Oman CERT)","Ooredoo","Ministry of Education"],ans:1,exp:"OCAIR (Oman CERT) is the national body for cyber incident reporting in Oman."},
+      {q:"Digital citizenship includes:",opts:["Only following laws online","Using technology responsibly, ethically, and safely","Only protecting your own data","Avoiding the internet entirely"],ans:1,exp:"Digital citizenship is a broad concept covering ethical use, privacy, critical thinking, and community responsibility."},
+      {q:"When should you report a cyber incident?",opts:["Only if money was stolen","Only if a company is involved","Any time you experience suspicious online activity","Only if you know who the attacker is"],ans:2,exp:"Any suspicious activity — phishing attempts, unauthorised access, strange device behaviour — is worth reporting. Early reports help authorities track patterns."},
+      {q:"Which of these is a recommended action after completing this course?",opts:["Ignore weak passwords you already have","Enable 2FA on important accounts","Stop using the internet for safety","Avoid reporting incidents to stay private"],ans:1,exp:"Enabling 2FA on email, banking, and social media is one of the highest-impact steps you can take immediately."}
+    ]
+  }
+];
+
+let state = {
+  completedLessons: new Set(),
+  currentModule: null,
+  currentLesson: null,
+  quizModule: null,
+  quizIndex: 0,
+  quizAnswers: [],
+  completedQuizzes: new Set(),
+  expandedModule: null
+};
+
+function totalLessons(){return MODULES.reduce((a,m)=>a+m.lessons.length,0)}
+
+function updateProgress(){
+  const pct = Math.round((state.completedLessons.size/totalLessons())*100);
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-fill').style.width=pct+'%';
+}
+
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    t.classList.toggle('active',['modules','lesson','quiz','progress'][i]===name);
+  });
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='progress') renderProgress();
+}
+
+function renderModules(){
+  const grid=document.getElementById('modules-grid');
+  grid.innerHTML='';
+  MODULES.forEach((m,i)=>{
+    const doneCount=m.lessons.filter(l=>state.completedLessons.has(l.id)).length;
+    const allDone=doneCount===m.lessons.length;
+    const statusLabel=state.completedQuizzes.has(i)?'Completed':allDone?'Quiz ready':doneCount>0?'In Progress':'Not started';
+    const statusCls=state.completedQuizzes.has(i)?'status-done':doneCount>0?'status-progress':'status-locked';
+    const isOpen=state.expandedModule===i;
+    const card=document.createElement('div');
+    card.className='module-card';
+    let lessonsHtml=m.lessons.map((l,li)=>{
+      const isDone=state.completedLessons.has(l.id);
+      const isActive=state.currentLesson&&state.currentLesson.id===l.id;
+      const ic=isDone?'✅':isActive?'▶️':'🔵';
+      const cls=isDone?'l-done':isActive?'l-active':'l-locked';
+      return `<div class="lesson-item${isActive?' active-lesson':''}" onclick="openLesson(${i},${li})">
+        <div class="lesson-icon ${cls}">${isDone?'✓':isActive?'▶':li+1}</div>
+        <span class="lesson-name">${l.title}</span>
+        <span class="lesson-type">${l.type}</span>
+      </div>`;
+    }).join('');
+    if(state.completedQuizzes.has(i)){
+      lessonsHtml+=`<div class="lesson-item" style="opacity:.65;cursor:default">
+        <div class="lesson-icon l-done">✓</div>
+        <span class="lesson-name">Module Quiz</span>
+        <span class="lesson-type" style="background:#EAF3DE;color:#3B6D11">Passed ✓</span>
+      </div>`;
+    } else if(allDone){
+      lessonsHtml+=`<div class="lesson-item" onclick="startQuiz(${i})" style="border:1px dashed #534AB7;margin-top:4px">
+        <div class="lesson-icon l-active">?</div>
+        <span class="lesson-name" style="color:#534AB7;font-weight:600">Take Module Quiz</span>
+        <span class="lesson-type" style="background:#EEEDFE;color:#3C3489">Quiz</span>
+      </div>`;
+    }
+    card.innerHTML=`<div class="module-header" onclick="toggleModule(${i})">
+      <div class="module-icon" style="background:${m.bg};font-size:20px">${m.icon}</div>
+      <div class="module-info">
+        <div class="module-title">${m.title}</div>
+        <div class="module-sub">${doneCount}/${m.lessons.length} lessons${state.completedQuizzes.has(i)?' &bull; Quiz passed':''}</div>
+      </div>
+      <span class="module-status ${statusCls}">${statusLabel}</span>
+      <span class="chevron${isOpen?' open':''}">▾</span>
+    </div>
+    <div class="lessons-list${isOpen?' open':''}">${lessonsHtml}</div>`;
+    grid.appendChild(card);
+  });
+}
+
+function toggleModule(i){
+  state.expandedModule=state.expandedModule===i?null:i;
+  renderModules();
+}
+
+function renderContent(content){
+  return content.body.map(b=>{
+    if(b.t==='p') return `<p>${b.v}</p>`;
+    if(b.t==='h3') return `<h3>${b.v}</h3>`;
+    if(b.t==='ul') return `<ul>${b.v.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+    if(b.t==='info') return `<div class="info-box">ℹ️ ${b.v}</div>`;
+    if(b.t==='warn') return `<div class="warn-box">⚠️ ${b.v}</div>`;
+    if(b.t==='danger') return `<div class="danger-box">🚨 ${b.v}</div>`;
+    if(b.t==='scenario') return `<div class="scenario-box"><div class="label">💡 ${b.label}</div><p>${b.v}</p></div>`;
+    return '';
+  }).join('');
+}
+
+function openLesson(mi,li){
+  const m=MODULES[mi], l=m.lessons[li];
+  state.currentModule=mi; state.currentLesson=l; state.expandedModule=mi;
+  const allDone=m.lessons.every(lesson=>state.completedLessons.has(lesson.id));
+  const quizAvail=allDone&&!state.completedQuizzes.has(mi);
+  document.getElementById('lesson-view').innerHTML=`
+    <div class="lesson-content">
+      <div class="module-tag">${m.title}</div>
+      <h2>${l.content.heading}</h2>
+      <div style="display:flex;gap:8px;margin-bottom:1.5rem">
+        <span class="lesson-type">${l.type}</span>
+        <span class="lesson-type">Lesson ${li+1} of ${m.lessons.length}</span>
+      </div>
+      ${renderContent(l.content)}
+      <div class="btn-row">
+        ${!state.completedLessons.has(l.id)
+          ?`<button class="btn-primary" onclick="markComplete(${mi},${li})">✓ Mark as complete</button>`
+          :`<span class="completed-badge">✅ Completed</span>`}
+        ${li<m.lessons.length-1?`<button class="btn-secondary" onclick="openLesson(${mi},${li+1})">Next lesson →</button>`:''}
+        ${quizAvail?`<button class="btn-success" onclick="startQuiz(${mi})">📝 Take module quiz</button>`:''}
+      </div>
+    </div>`;
+  switchTab('lesson');
+  renderModules();
+}
+
+function markComplete(mi,li){
+  state.completedLessons.add(MODULES[mi].lessons[li].id);
+  updateProgress();
+  openLesson(mi,li);
+}
+
+function startQuiz(mi){
+  state.quizModule=mi; state.quizIndex=0; state.quizAnswers=[];
+  renderQuiz(); switchTab('quiz');
+}
+
+function renderQuiz(){
+  const m=MODULES[state.quizModule], q=m.quiz[state.quizIndex];
+  const opts=q.opts.map((o,i)=>`<div class="quiz-opt" id="opt-${i}" onclick="selectOpt(${i})">
+    <div class="opt-letter">${String.fromCharCode(65+i)}</div>
+    <div class="opt-text">${o}</div>
+  </div>`).join('');
+  const pct=Math.round((state.quizIndex/m.quiz.length)*100);
+  document.getElementById('quiz-view').innerHTML=`
+    <div class="quiz-wrap">
+      <div class="quiz-label">${m.title} — Question ${state.quizIndex+1} of ${m.quiz.length}</div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+      <div class="quiz-q">${q.q}</div>
+      <div id="opts">${opts}</div>
+      <div id="quiz-fb"></div>
+    </div>`;
+}
+
+function selectOpt(i){
+  const m=MODULES[state.quizModule], q=m.quiz[state.quizIndex];
+  const correct=i===q.ans;
+  document.querySelectorAll('.quiz-opt').forEach((el,idx)=>{
+    el.onclick=null;
+    if(idx===q.ans) el.classList.add('correct');
+    if(idx===i&&!correct) el.classList.add('wrong');
+    el.querySelector('.opt-letter').textContent=idx===q.ans?'✓':(idx===i?'✗':String.fromCharCode(65+idx));
+  });
+  state.quizAnswers.push({correct});
+  document.getElementById('quiz-fb').innerHTML=`<div class="quiz-feedback ${correct?'feedback-correct':'feedback-wrong'}">
+    <strong>${correct?'✅ Correct!':'❌ Incorrect.'}</strong> ${q.exp}
+  </div>
+  <div class="btn-row" style="margin-top:1rem">
+    ${state.quizIndex<m.quiz.length-1
+      ?`<button class="btn-primary" onclick="nextQ()">Next question →</button>`
+      :`<button class="btn-primary" onclick="finishQuiz()">See results 🏆</button>`}
+  </div>`;
+}
+
+function nextQ(){ state.quizIndex++; renderQuiz(); }
+
+function finishQuiz(){
+  const score=state.quizAnswers.filter(a=>a.correct).length;
+  const total=state.quizAnswers.length;
+  const pct=Math.round((score/total)*100);
+  const passed=pct>=70;
+  if(passed) state.completedQuizzes.add(state.quizModule);
+  const m=MODULES[state.quizModule];
+  const allModulesDone=MODULES.every((_,i)=>state.completedQuizzes.has(i));
+  document.getElementById('quiz-view').innerHTML=`
+    <div class="quiz-wrap">
+      <div class="quiz-score">
+        <div class="score-num">${score}/${total}</div>
+        <div class="score-label">${pct}% — ${passed?'Passed! 🎉':'Not quite — try again'}</div>
+        <p style="font-size:14px;color:#666;max-width:420px;margin:0 auto 1.5rem;line-height:1.6">
+          ${passed?m.title+' is now complete. Well done!':'You need 70% or above to pass. Review the lessons and retake the quiz.'}
+        </p>
+        <div class="btn-row" style="justify-content:center;flex-wrap:wrap">
+          ${passed?`<button class="btn-secondary" onclick="switchTab('modules')">📋 Continue course</button>`:''}
+          ${!passed?`<button class="btn-primary" onclick="startQuiz(${state.quizModule})">🔄 Retake quiz</button>`:''}
+          ${allModulesDone?`<button class="btn-success" onclick="switchTab('progress')">🎓 Get your certificate</button>`:''}
+        </div>
+      </div>
+    </div>`;
+  updateProgress();
+  renderModules();
+}
+
+function renderProgress(){
+  const totalL=totalLessons(), doneL=state.completedLessons.size;
+  const doneQ=state.completedQuizzes.size;
+  const pct=Math.round((doneL/totalL)*100);
+  const allDone=MODULES.every((_,i)=>state.completedQuizzes.has(i));
+  let certHtml='';
+  if(allDone){
+    const today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+    certHtml=`<div class="cert-wrap">
+      <div class="cert-issued">Certificate of Completion</div>
+      <div class="cert-title">Basic Cybersecurity Awareness for Everyone</div>
+      <div class="cert-course">Community MOOC — Oman Vision 2040</div>
+      <div class="cert-seal">🛡️</div>
+      <div class="cert-recipient-label">This certifies that</div>
+      <div class="cert-name">Course Participant</div>
+      <hr class="cert-divider">
+      <div class="cert-footer">
+        has successfully completed all 5 modules of this course<br>
+        <strong>Created by Nasim Al Balushi</strong><br>
+        Issued: ${today}
+      </div>
+    </div>`;
+  }
+  document.getElementById('progress-view').innerHTML=`
+    ${certHtml}
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">${doneL}</div><div class="stat-lbl">Lessons done</div></div>
+      <div class="stat-card"><div class="stat-num">${totalL}</div><div class="stat-lbl">Total lessons</div></div>
+      <div class="stat-card"><div class="stat-num">${doneQ}/${MODULES.length}</div><div class="stat-lbl">Quizzes passed</div></div>
+      <div class="stat-card"><div class="stat-num">${pct}%</div><div class="stat-lbl">Overall progress</div></div>
+    </div>
+    <div style="background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:1.5rem;box-shadow:0 1px 3px rgba(0,0,0,.05)">
+      <h3 style="font-size:16px;font-weight:600;margin-bottom:1.25rem">Module progress</h3>
+      ${MODULES.map((m,i)=>{
+        const done=m.lessons.filter(l=>state.completedLessons.has(l.id)).length;
+        const qd=state.completedQuizzes.has(i);
+        const mp=Math.round((done/m.lessons.length)*100);
+        return `<div class="module-progress-row">
+          <div class="module-progress-label">
+            <span>${m.icon} ${m.title}</span>
+            <span>${done}/${m.lessons.length} lessons${qd?' &bull; Quiz ✓':''}</span>
+          </div>
+          <div class="module-bar"><div class="module-bar-fill" style="width:${mp}%;background:${m.color}"></div></div>
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+
+renderModules();
+updateProgress();
+</script>
+</body>
+</html>
